@@ -1,6 +1,19 @@
 # Chameleon Ultra GUI
 A GUI for the Chameleon Ultra/Chameleon Lite written in Flutter for cross platform operation
 
+**⚠️ This is a fork of the original ChameleonUltraGUI project.**
+
+The original project is maintained at: https://github.com/GameTec-live/ChameleonUltraGUI
+
+This fork was created to enhance usability, add new features, and improve the user experience for RFID/ NFC research and development.
+
+## Additional Features in This Fork:
+- Meaningful color-coded slot displays
+- Enhanced car key and door entry system copying
+- Comprehensive user guide
+- Improved UI/UX across all pages
+- Extended tag type support
+
 [![Auto build](https://github.com/GameTec-live/ChameleonUltraGUI/actions/workflows/build-app.yml/badge.svg)](https://github.com/GameTec-live/ChameleonUltraGUI/actions/workflows/build-app.yml) 
 [![Open collective](https://opencollective.com/chameleon-ultra-gui/tiers/badge.svg)](https://opencollective.com/chameleon-ultra-gui#support)
 [![Crowdin](https://badges.crowdin.net/chameleonultragui/localized.svg)](https://crowdin.com/project/chameleonultragui)

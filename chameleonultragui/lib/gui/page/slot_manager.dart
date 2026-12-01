@@ -45,6 +45,31 @@ class SlotManagerPageState extends State<SlotManagerPage> {
   int gridPosition = 0;
   bool onlyOneSlot = false;
 
+  Color _getSlotColor(EnabledSlotInfo enabled, SlotTypes slotTypes) {
+    // Return color based on tag frequency type for meaningful visual indication
+    if (!enabled.any()) {
+      return Colors.grey; // Grey = disabled/empty slot
+    }
+    
+    // If both HF and LF are set, show purple (mixed)
+    if (slotTypes.hf != TagType.unknown && slotTypes.lf != TagType.unknown) {
+      return Colors.purple;
+    }
+    
+    // HF (High Frequency, 13.56MHz / NFC) = blue
+    if (slotTypes.hf != TagType.unknown) {
+      return Colors.blue;
+    }
+    
+    // LF (Low Frequency, 125kHz) = orange
+    if (slotTypes.lf != TagType.unknown) {
+      return Colors.orange;
+    }
+    
+    // Default to green if somehow enabled but no type detected
+    return Colors.green;
+  }
+
   Future<void> loadSlotData() async {
     if (progress != -1) {
       return;
@@ -426,9 +451,7 @@ class SlotManagerPageState extends State<SlotManagerPage> {
                                     Row(
                                       children: [
                                         Icon(Icons.nfc,
-                                            color: enabledSlots[index].any()
-                                                ? Colors.green
-                                                : Colors.deepOrange),
+                                            color: _getSlotColor(enabledSlots[index], usedSlots[index])),
                                         const SizedBox(width: 5),
                                         Expanded(
                                           child: Text(
